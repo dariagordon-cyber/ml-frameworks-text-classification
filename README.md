@@ -14,10 +14,10 @@ The project uses the 20 Newsgroups dataset from Scikit-learn.
 
 Four categories are used:
 
-* comp.graphics
-* rec.sport.baseball
-* sci.med
-* talk.politics.misc
+* `comp.graphics`
+* `rec.sport.baseball`
+* `sci.med`
+* `talk.politics.misc`
 
 The task is multi-class text classification: each document must be assigned to one of the four categories.
 
@@ -32,7 +32,7 @@ The Scikit-learn baseline uses:
 * Accuracy, Macro F1, and Weighted F1 evaluation
 * Classification report
 * Confusion matrix
-* Saved model with joblib
+* Saved model with `joblib`
 
 ### 2. PyTorch Neural Classifier
 
@@ -40,12 +40,12 @@ The PyTorch model uses:
 
 * Custom text preprocessing
 * Vocabulary creation
-* Custom Dataset class
-* DataLoader
-* EmbeddingBag layer
+* Custom `Dataset` class
+* `DataLoader`
+* `EmbeddingBag` layer
 * Linear classification layer
 * Manual training loop
-* CrossEntropyLoss
+* `CrossEntropyLoss`
 * Adam optimizer
 * Evaluation with Scikit-learn metrics
 
@@ -53,15 +53,15 @@ The PyTorch model uses:
 
 The TensorFlow/Keras model uses:
 
-* TextVectorization layer
-* Embedding layer
-* Conv1D layer
-* GlobalMaxPooling1D
+* `TextVectorization` layer
+* `Embedding` layer
+* `Conv1D` layer
+* `GlobalMaxPooling1D`
 * Dense layers
 * Dropout
-* model.compile()
-* model.fit()
-* model.predict()
+* `model.compile()`
+* `model.fit()`
+* `model.predict()`
 * Classification report and confusion matrix
 
 ## Results
@@ -74,7 +74,7 @@ The TensorFlow/Keras model uses:
 
 ## Discussion
 
-The Scikit-learn TF-IDF + Logistic Regression baseline achieved the best performance. This is expected for a classical text classification task where sparse TF-IDF features are highly effective.
+The Scikit-learn TF-IDF + Logistic Regression baseline achieved the best performance. This is expected for a classical text-classification task where sparse TF-IDF features are highly effective.
 
 The TensorFlow/Keras CNN model also performed well and achieved results close to the Scikit-learn baseline. This model demonstrates a high-level deep learning workflow for text classification.
 
@@ -82,11 +82,13 @@ The PyTorch model achieved lower performance, but it is useful because it demons
 
 ## Project Structure
 
+```text
 ml-frameworks-text-classification/
 ├── src/
 │   ├── sklearn_baseline.py
 │   ├── pytorch_model.py
-│   └── keras_model.py
+│   ├── keras_model.py
+│   └── predict_sklearn.py
 ├── results/
 │   ├── metrics_comparison.csv
 │   ├── sklearn_classification_report.csv
@@ -102,29 +104,46 @@ ml-frameworks-text-classification/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+```
 
 ## How to Run
 
 Create and activate a virtual environment:
 
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
 Install dependencies:
 
+```bash
 pip install -r requirements.txt
+```
 
 Run the Scikit-learn baseline:
 
+```bash
 python src/sklearn_baseline.py
+```
 
 Run the PyTorch model:
 
+```bash
 python src/pytorch_model.py
+```
 
 Run the TensorFlow/Keras model:
 
+```bash
 python src/keras_model.py
+```
+
+Run prediction examples with the Scikit-learn model:
+
+```bash
+python src/predict_sklearn.py
+```
 
 ## Outputs
 
@@ -134,6 +153,7 @@ The project produces:
 * Classification reports
 * Confusion matrices
 * Saved trained models
+* Prediction examples for new text inputs
 
 ## Limitations
 
@@ -141,16 +161,22 @@ This project uses a small subset of the 20 Newsgroups dataset with four categori
 
 The PyTorch model is intentionally simple and does not use pretrained embeddings or transformer-based architectures. Its main purpose is to demonstrate the manual neural network training process.
 
-## Skills Demonstrated
+The TensorFlow/Keras model performs well, but it is still a relatively small neural network and was not extensively tuned.
 
-* Scikit-learn text classification
-* TF-IDF feature extraction
-* Logistic Regression
-* PyTorch Dataset and DataLoader
-* Manual neural network training loop
-* TensorFlow/Keras TextVectorization
-* CNN-based text classification
-* Classification metrics
-* Confusion matrix analysis
-* Model comparison
-* Git and GitHub project organization
+## Technologies and Skills
+
+- Python
+- Scikit-learn
+- PyTorch
+- TensorFlow/Keras
+- TF-IDF feature extraction
+- Logistic Regression
+- Neural text classification
+- PyTorch Dataset and DataLoader
+- Manual training loop
+- TensorFlow/Keras TextVectorization
+- CNN-based text classification
+- Classification metrics
+- Confusion matrix analysis
+- Model comparison
+- Git and GitHub
