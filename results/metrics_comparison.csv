@@ -1,3 +1,4 @@
 model,framework,accuracy,macro_f1,weighted_f1
 TF-IDF + Logistic Regression,Scikit-learn,0.8766756032171582,0.8747246623014018,0.8765801647834849
 EmbeddingBag Neural Classifier,PyTorch,0.6514745308310992,0.6134694566069547,0.6278078350759079
+Embedding + CNN Neural Classifier,TensorFlow/Keras,0.8445040214477212,0.8415467168848121,0.8438676176118707
