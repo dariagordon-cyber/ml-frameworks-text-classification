@@ -1,0 +1,2 @@
+model,framework,accuracy,macro_f1,weighted_f1
+TF-IDF + Logistic Regression,Scikit-learn,0.8766756032171582,0.8747246623014018,0.8765801647834849
